@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Collection</title>
+  <style>
+    body { margin:0; padding:0; font-family:Arial, sans-serif; color:#fff; }
+    .page { display:none; position:relative; width:100%; height:100vh; background-size:cover; background-position:center; justify-content:center; align-items:center; flex-direction:column; text-align:center; }
+    .active { display:flex; }
+    .page::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,0.5); }
+    .page > * { position:relative; z-index:1; }
+    h1 { margin-bottom:30px; background:rgba(0,0,0,0.6); padding:10px 20px; border-radius:10px; }
+    .btn, .back { margin:15px; padding:15px 30px; font-size:20px; font-weight:bold; color:#fff; background:rgba(0,0,0,0.5); border:none; border-radius:10px; text-decoration:none; cursor:pointer; transition:0.3s; }
+    .btn:hover, .back:hover { background:#ffd700; color:#000; transform:scale(1.1); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; width:90%; max-width:900px; margin:auto; }
+    .card { background:rgba(0,0,0,0.6); padding:20px; border-radius:10px; font-size:18px; font-weight:bold; transition:0.4s; }
+    .card:hover { background:#ffd700; color:#000; transform:scale(1.05); box-shadow:0 0 15px #ffd700; }
+    .card a { color:inherit; text-decoration:none; display:block; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 28px; }
+      .btn, .back { font-size: 16px; padding: 10px 20px; }
+      .card { font-size: 16px; padding: 15px; }
+    }
+
+    .page { opacity:0; transition:opacity 0.6s ease-in-out; }
+    .page.active { opacity:1; }
+  </style>
+</head>
+<body>
+
+  <!-- Home -->
+  <div id="home" class="page active" style="background-image: url('home.WEBP');">
+    <h1>Choose Your Collection</h1>
+    <a class="btn" onclick="show('men')">Men</a>
+    <a class="btn" onclick="show('women')">Women</a>
+    <a class="btn" onclick="show('kids')">Kids</a>
+  </div>
+
+  <!-- Men -->
+  <div id="men" class="page" style="background-image: url('men.jpg');">
+    <h1>Men's Watch Brands</h1>
+    <div class="grid">
+      <div class="card"><a href="https://www.titan.co.in" target="_blank">Titan</a></div>
+      <div class="card"><a href="https://www.fastrack.in" target="_blank">Fastrack</a></div>
+      <div class="card"><a href="https://www.sonatawatches.in" target="_blank">Sonata</a></div>
+      <div class="card"><a href="https://www.casio.com/in" target="_blank">Casio</a></div>
+    </div>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div>
+
+  <!-- Women -->
+  <div id="women" class="page" style="background-image: url('women.jpg');">
+    <h1>Women's Watch Brands</h1>
+    <div class="grid">
+      <div class="card"><a href="https://www.titan.co.in/women-watches/raga" target="_blank">Titan Raga</a></div>
+      <div class="card"><a href="https://www.fastrack.in" target="_blank">Fastrack</a></div>
+      <div class="card"><a href="https://www.sonatawatches.in" target="_blank">Sonata</a></div>
+      <div class="card"><a href="https://www.casio.com/in/women" target="_blank">Casio Sheen</a></div>
+    </div>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div>
+
+  <!-- Kids -->
+  <div id="kids" class="page" style="background-image: url('kid.webp');">
+    <h1>Kids' Watch Brands</h1>
+    <div class="grid">
+      <div class="card"><a href="https://www.titan.co.in/brand/zoop" target="_blank">Zoop (Titan)</a></div>
+      <div class="card"><a href="https://www.fastrack.in" target="_blank">Fastrack</a></div>
+      <div class="card"><a href="https://www.sonatawatches.in" target="_blank">Sonata</a></div>
+    </div>
+    <button class="back" onclick="show('home')">⬅ Back to Home</button>
+  </div>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
